@@ -30,8 +30,13 @@ def create_ball(qBalls):
 
 
 
+while True:
+    balls = input("enter amount of balls: ")
+    if type(balls) is not int:
+        balls = int(balls)
+        break
 
-balls = int(input("enter amount of balls: "))
+
 pygame.init()
 screen = pygame.display.set_mode((800, 600))
 
