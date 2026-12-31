@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>איך עובדות ההצפנות</title>
+<meta name="claude:search" content="דף הסבר אינטראקטיבי בעברית על הצפנה: AES,‏ RSA, הצפנה היברידית ודיפי-הלמן. עוברים שלב אחרי שלב, מצפינים אות עם מפתחות קטנים, משנים ביט בהודעה ורואים מה קורה, ובסוף משווים ועונים על שאלות. דף כחול ולבן עם כתום. Encryption explainer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e8f1f9);--sky:light-dark(#4fb3e8,#15527a);--pale:light-dark(#e3f3fc,#12263b);--line:light-dark(#b9d9ec,#2b4a66);--hot:#ff7a1a;--on:light-dark(#10223a,#f2f8fd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Heebo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Heebo,Arial,sans-serif;font-weight:600;line-height:1.12;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px}
+p{margin:0 0 1em;max-width:66ch}li{margin-bottom:.4em;max-width:64ch}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(32px,5vw,68px) max(5vw,16px)}.in{max-width:1160px;margin:auto}.sky{background:var(--sky);color:var(--on)}.pale{background:var(--pale)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);align-items:start}
+button{font:500 16px Heebo,Arial,sans-serif;min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true],button.go{background:var(--ink);color:var(--bg)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.ltr{display:inline-block;max-width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.ltr,code{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace}
+.calc{direction:ltr;text-align:left;font:18px/1.7 ui-monospace,Consolas,monospace;background:var(--pale);padding:12px 16px;border-radius:6px;overflow-x:auto;margin:0 0 16px}.pale .calc,.pale .box{background:var(--bg)}
+.box{background:var(--pale);border-radius:8px;padding:clamp(16px,2.5vw,28px)}.src{font-size:15px}.scroll{overflow-x:auto}
+b.k{background:var(--hot);color:#10223a;padding:0 .3em;border-radius:3px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.nav{display:flex;gap:20px;overflow-x:auto;margin-bottom:28px;font-weight:500}.nav a{flex:none;padding:10px 0}
+.stage{display:grid;grid-template-columns:1fr 1.25fr 1fr;background:var(--bg);color:var(--ink);border-radius:10px;overflow:hidden;margin:20px 0 16px}
+.who{padding:18px;min-height:230px}.who.mid{background:var(--ink);color:var(--bg)}.who h3{font-size:19px;margin-bottom:2px}.who small{font-size:14px;display:block;margin-bottom:12px}
+.tok{display:flex;align-items:center;gap:10px;margin:8px 0;font-weight:500;line-height:1.3}.tok svg{width:46px;height:46px;flex:none}.tok.new{animation:pop .35s}
+@keyframes pop{from{transform:scale(.8);opacity:0}}#say{min-height:3.4em;font-size:19px;margin:0 0 12px}
+@media(max-width:620px){.stage{grid-template-columns:1fr 1fr}.who{min-height:150px;padding:14px}.who.mid{grid-column:1/-1;grid-row:2;min-height:130px}.tok{font-size:15px}.tok svg{width:36px;height:36px}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="key" viewBox="0 0 48 48"><circle cx="15" cy="24" r="11" fill="currentColor"/><circle cx="12" cy="24" r="4" fill="#fff"/><path d="M24 20h21v8h-4v7h-6v-7h-3v5h-5v-5h-3z" fill="currentColor"/></symbol>
+<symbol id="lock" viewBox="0 0 48 48"><path d="M14 22v-7a10 10 0 0 1 20 0v7" fill="none" stroke="currentColor" stroke-width="5"/><rect x="7" y="20" width="34" height="25" rx="4" fill="currentColor"/><circle cx="24" cy="31" r="4" fill="#fff"/><rect x="22" y="32" width="4" height="8" fill="#fff"/></symbol>
+<symbol id="msg" viewBox="0 0 48 48"><path d="M5 7h38v27H22L12 43v-9H5z" fill="currentColor"/><path d="M12 16h24M12 24h16" stroke="#fff" stroke-width="3.5"/></symbol></defs></svg>
+<header class="band sky"><div class="in">
+<nav class="nav" aria-label="חלקי הדף"><a href="#aes">AES</a><a href="#rsa">RSA</a><a href="#hybrid">השילוב שבחרת</a><a href="#dh">דיפי-הלמן</a><a href="#cmp">השוואה</a><a href="#quiz">בדוק את עצמך</a></nav>
+<h1>איך עובדות ההצפנות בפרויקט</h1>
+<p>ההודעות מוצפנות ב-AES, ומפתח ה-AES עובר מוצפן ב-RSA. עבור על חמשת השלבים וראה מה יש אצל כל אחד, ומה רואה מי שמאזין לרשת.</p>
+<div class="stage" id="stage" aria-live="polite"></div>
+<p id="say"></p>
+<div class="row"><button id="next" class="go">השלב הבא</button><button id="prev">הקודם</button></div>
+</div></header>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;direction:ltr;max-width:340px;margin:0 0 12px}
+.grid span{aspect-ratio:1.25;display:grid;place-items:center;background:var(--sky);color:var(--on);font:600 18px ui-monospace,Consolas,monospace;border-radius:4px}.grid .ch{background:var(--hot);color:#10223a}
+.pix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.pix canvas{width:100%;image-rendering:pixelated;display:block;border-radius:4px}.pix figcaption{font-size:15px;line-height:1.4;padding-top:6px}figure{margin:0}
+.hex{direction:ltr;text-align:left;font:15px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;margin:0 0 10px}
+</style>
+<section class="band" id="aes"><div class="in">
+<h2>AES: אותו מפתח נועל ופותח</h2>
+<div class="two"><div>
+<p>AES היא הצפנה <b>סימטרית</b>. דנה ויוסי מחזיקים את אותו מפתח סודי, וכל אחד מהם יכול גם להצפין וגם לפענח.</p>
+<h3>איך היא עובדת</h3>
+<ol><li>מחלקים את ההודעה לבלוקים של 16 בתים (128 ביט).</li><li>כל בלוק מסודר בטבלה של 4 על 4.</li><li>מערבבים את הטבלה עם המפתח שוב ושוב. כל חזרה נקראת סיבוב.</li><li>ב-AES-256 המפתח הוא באורך 256 ביט, ויש 14 סיבובים.</li></ol>
+<p>לפענוח עושים את אותם צעדים הפוך, עם אותו מפתח. בלי המפתח צריך לנסות <span class="ltr">2²⁵⁶</span> אפשרויות, וזה לא מעשי לשום מחשב.</p>
+<p><b>החיסרון:</b> שני הצדדים צריכים להחזיק את אותו מפתח. אם שולחים אותו גלוי ברשת, גם מי שמאזין מקבל אותו.</p>
+</div><div class="box">
+<h3>סיבוב אחד, צעד אחרי צעד</h3>
+<p>הבלוק הוא <span class="ltr">Hello Yossi 2026</span>. כל משבצת היא בית אחד, בכתיב הקסדצימלי. בכתום: מה שהשתנה.</p>
+<div class="grid" id="ag"></div><p id="at" style="min-height:4.8em"></p>
+<div class="row"><button id="an" class="go">הצעד הבא</button><button id="ar">מהתחלה</button></div>
+</div></div></div></section>
+
+<section class="band pale" id="gcm"><div class="in">
+<h2>GCM: למה לא מספיק רק AES</h2>
+<div class="two"><div>
+<p>הודעה ארוכה היא הרבה בלוקים. <b>מצב העבודה</b> קובע איך מצפינים אותם יחד.</p>
+<p><b>ECB</b> מצפין כל בלוק לבד. בלוקים זהים נותנים תוצאה זהה, ולכן התבנית נשארת גלויה.</p>
+<p><b>GCM</b> משתמש במונה שמתקדם בכל בלוק, ולכן גם בלוקים זהים יוצאים שונים. הוא גם מוסיף להודעה <b>תג אימות</b>: אם מישהו שינה משהו בדרך, הפענוח נכשל.</p>
+<p><b>חשוב כשכותבים את הקוד:</b> לכל הודעה צריך ערך התחלתי (nonce) חדש. אסור להשתמש באותו nonce פעמיים עם אותו מפתח. ה-nonce לא סודי, ושולחים אותו יחד עם ההודעה.</p>
+</div><div>
+<div class="pix"><figure><canvas id="c0" width="16" height="16"></canvas><figcaption>התמונה המקורית</figcaption></figure><figure><canvas id="c1" width="16" height="16"></canvas><figcaption>ECB: רואים את הצורה</figcaption></figure><figure><canvas id="c2" width="16" height="16"></canvas><figcaption>GCM: נראה אקראי</figcaption></figure></div>
+<p class="src" style="margin-top:8px">הדגמה של הרעיון: כל משבצת מייצגת בלוק.</p>
+<div class="box"><h3>נסה לשנות הודעה בדרך</h3><p>ההצפנה כאן אמיתית: AES-256-GCM שרץ בדפדפן שלך.</p><p class="hex" id="gx"></p><p id="gt" style="min-height:3.3em"></p><div class="row"><button id="gf">שנה ביט אחד</button><button id="gd" class="go">פענח</button><button id="ge">הצפן מחדש</button></div></div>
+</div></div></div></section>
+
+<section class="band" id="rsa"><div class="in">
+<h2>RSA: מפתח אחד נועל, מפתח אחר פותח</h2>
+<div class="two"><div>
+<p>RSA היא הצפנה <b>אסימטרית</b>. ליוסי יש שני מפתחות שנוצרו יחד:</p>
+<ul><li><b>ציבורי</b> <span class="ltr">(E, N)</span>: כולם יכולים לקבל אותו, והוא רק מצפין.</li><li><b>פרטי</b> <span class="ltr">(D, N)</span>: נשאר רק אצל יוסי, והוא מפענח.</li></ul>
+<h3>איך יוצרים את המפתחות</h3>
+<p>אלה המספרים מהדוגמה בספר הרשתות:</p>
+<ol><li>בוחרים שני מספרים ראשוניים: <span class="ltr">P = 17, Q = 23</span></li><li>מכפילים אותם: <span class="ltr">N = 17 × 23 = 391</span></li><li>מחשבים: <span class="ltr">T = 16 × 22 = 352</span></li><li>בוחרים ראשוני שקטן מ-T ולא מחלק אותו: <span class="ltr">E = 113</span></li><li>מוצאים D כך שהשארית של <span class="ltr">D × E</span> בחלוקה ב-T היא 1: <span class="ltr">D = 81</span></li></ol>
+<p>בדיקה: <span class="ltr">81 × 113 = 9153 = 26 × 352 + 1</span></p>
+</div><div class="box">
+<h3>הצפן אות אחת ליוסי</h3>
+<div class="row" id="rl" role="group" aria-label="בחירת אות"></div>
+<p id="r1"></p><div class="calc" id="rc"></div><p>זה מה שעובר ברשת. יוסי מפענח עם המפתח הפרטי:</p><div class="calc" id="rd"></div>
+<p class="src"><span class="ltr">mod</span> הוא השארית בחלוקה.</p>
+</div></div>
+<div class="two" style="margin-top:32px"><div><h3>למה אי אפשר לפרוץ</h3><p>כדי לגלות את D צריך לדעת את P ואת Q, כלומר לפרק את N לגורמים. את 391 אפשר לפרק מיד. ב-RSA-2048 המספר N הוא בן 617 ספרות, ולא ידועה דרך מעשית לפרק אותו במחשבים של היום.</p></div>
+<div><h3>למה לא להצפין בה הכול</h3><p>חישוב חזקות של מספרים ענקיים איטי בהרבה מ-AES. חוץ מזה, RSA-2048 מצפינה בפעם אחת פחות מ-256 בתים. מפתח AES הוא 32 בתים, ולכן הוא נכנס בקלות.</p><p><b>כשכותבים את הקוד:</b> משתמשים בריפוד OAEP, שמוסיף אקראיות. בלעדיו, אותו מידע תמיד יוצא מוצפן אותו דבר.</p></div></div>
+</div></section>
+
+<section class="band sky" id="hybrid"><div class="in">
+<h2>השילוב שבחרת: כל אחת עושה את מה שהיא טובה בו</h2>
+<div class="two"><div>
+<p>זו הצפנה <b>היברידית</b>. RSA פותרת את החיסרון של AES, העברת המפתח. AES פותרת את החיסרון של RSA, האיטיות.</p>
+<h3>צ'אט פרטי</h3><ol><li>דנה מקבלת מהשרת המרכזי את המפתח הציבורי של יוסי.</li><li>היא יוצרת מפתח AES אקראי.</li><li>היא מצפינה אותו ב-RSA ושולחת ליוסי.</li><li>מכאן כל ההודעות עוברות ב-AES.</li></ol>
+</div><div>
+<h3>צ'אט קבוצתי</h3><p>לקבוצה יש מפתח AES אחד. מצפינים אותו בנפרד עם המפתח הציבורי של כל חבר. בקבוצה של חמישה: חמש הצפנות קצרות ב-RSA, ואחר כך כל הודעה מוצפנת פעם אחת בלבד.</p>
+<h3>מי שלא מחובר</h3><p>המפתח הציבורי שלו כבר שמור בשרת, ולכן אפשר להצפין לו גם כשהוא לא מחובר. ההודעה מחכה מוצפנת בשרת.</p>
+<h3>מה צריך לזכור</h3><p>מי שגונב את המפתח הפרטי של יוסי יכול לפתוח גם שיחות ישנות. בנוסף, סומכים על השרת שיחלק את המפתח הציבורי הנכון.</p>
+</div></div></div></section>
+
+<style>.step{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;align-items:center;margin-bottom:12px}.cnt{display:flex;align-items:center;gap:8px;direction:ltr}.cnt button{width:44px;padding:0;font-size:22px}.cnt b{min-width:2ch;text-align:center;font-size:22px}</style>
+<section class="band" id="dh"><div class="in">
+<h2>דיפי-הלמן: מחשבים מפתח בלי לשלוח אותו</h2>
+<div class="two"><div>
+<p>דיפי-הלמן לא מצפין הודעות. הוא <b>שיטה להסכים על מפתח</b>: שני הצדדים מחליפים מספרים גלויים, וכל אחד מחשב לבד את אותו סוד. אחר כך ההודעות עצמן עוברות ב-AES.</p>
+<ol><li>מסכימים בגלוי על שני מספרים: <span class="ltr">P = 19, G = 21</span></li><li>כל אחד בוחר מספר סודי, ולא שולח אותו.</li><li>כל אחד מחשב מהסוד שלו מספר גלוי ושולח אותו.</li><li>כל אחד משלב את המספר שקיבל עם הסוד שלו, ושניהם מגיעים לאותה תוצאה.</li></ol>
+<p>מי שמאזין רואה את P,‏ G ואת שני המספרים הגלויים, אבל לא את הסודות. כשהמספרים ענקיים, לא ידועה דרך מעשית לחשב אותם בחזרה.</p>
+</div><div class="box"><h3>שנה את הסודות</h3>
+<div class="step"><span>הסוד של דנה (a)</span><div class="cnt"><button id="a-" aria-label="הקטן a">−</button><b id="av"></b><button id="a+" aria-label="הגדל a">+</button></div><span>הסוד של יוסי (b)</span><div class="cnt"><button id="b-" aria-label="הקטן b">−</button><b id="bv"></b><button id="b+" aria-label="הגדל b">+</button></div></div>
+<p>עובר גלוי ברשת:</p><div class="calc" id="d1"></div><p>מחושב אצל כל אחד לבד:</p><div class="calc" id="d2"></div><p id="d3"></p></div></div>
+<div class="two" style="margin-top:32px"><div><h3>היתרון שלו</h3><p>אם יוצרים סודות חדשים לכל שיחה ומוחקים אותם בסוף, גם מי שיגנוב מפתח בעתיד לא יוכל לפענח שיחות ישנות. לזה קוראים Forward Secrecy.</p></div><div><h3>למה לא נבחר בפרויקט</h3><p>בגרסה הרגילה שני הצדדים צריכים להיות מחוברים. הוא בנוי לשני צדדים, ולכן בקבוצה צריך תהליך נפרד מול כל חבר. והוא לא בודק עם מי מדברים: מי שנמצא באמצע (MITM) יכול לעשות החלפה נפרדת עם כל צד.</p></div></div>
+</div></section>
+
+<style>table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45}th,td{text-align:start;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}thead th{border-bottom:2px solid var(--ink)}tr.pick td{background:var(--sky);color:var(--on)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:4px 8px 4px 0;padding-inline-start:9em}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;font-weight:700}}
+details{border-bottom:1px solid var(--line);padding:6px 0}summary{cursor:pointer;font-weight:500;padding:10px 0;min-height:44px}</style>
+<section class="band pale" id="cmp"><div class="in"><h2>ארבע החלופות זו מול זו</h2>
+<table class="stack"><thead><tr><th>חלופה</th><th>איך המפתח מגיע</th><th>מהירות</th><th>כשהצד השני לא מחובר</th><th>בקבוצה</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+
+<section class="band" id="quiz"><div class="in two"><div><h2>בדוק את עצמך</h2>
+<details><summary>למה לא להצפין את כל ההודעות ב-RSA?</summary><p>היא איטית, ומצפינה בכל פעם פחות מ-256 בתים. לכן מצפינים בה רק את מפתח ה-AES.</p></details>
+<details><summary>דנה מצפינה ליוסי. באיזה מפתח היא משתמשת?</summary><p>במפתח הציבורי של יוסי. רק המפתח הפרטי שלו פותח את מה שהוצפן בו.</p></details>
+<details><summary>השרת נפרץ. האם הפורץ יכול לקרוא הודעות?</summary><p>לא מהמידע השמור: ההודעות מוצפנות, ומפתחות ה-AES שמורים רק כשהם מוצפנים. אבל פורץ ששולט בשרת יכול לחלק מפתח ציבורי מזויף, וכך לקרוא שיחות חדשות.</p></details>
+<details><summary>מה ההבדל בין RSA לדיפי-הלמן בהעברת המפתח?</summary><p>ב-RSA צד אחד יוצר את המפתח ושולח אותו מוצפן. בדיפי-הלמן שני הצדדים מחשבים אותו, והוא לא עובר ברשת.</p></details>
+</div><div><h2>איפה לקרוא בספר הרשתות</h2>
+<ul><li>עמודים 433–437: צופן בלוקים,‏ AES ומצבי עבודה</li><li>עמודים 440–444: דיפי-הלמן</li><li>עמודים 445–450: RSA</li><li>עמודים 451–452: העברת מפתח סימטרי בעזרת RSA</li></ul>
+<p><a href="https://data.cyber.org.il/networks/networks.pdf">פתח את ספר הרשתות</a></p>
+<p class="src">המספרים בדוגמאות של RSA ודיפי-הלמן לקוחים מהספר. OAEP, גודל N ו-Forward Secrecy הם תוספת שלא מהעמודים האלה.</p></div></div></section>
+
+<script>{
+const $=i=>document.getElementById(i),C={aes:'#ff7a1a',pub:'#2b93cc',prv:'#d13b5e',msg:'#7d93a8'};
+const t=(ic,c,s,n)=>`<div class="tok${n?' new':''}"><svg style="color:${C[c]}" aria-hidden="true"><use href="#${ic}"/></svg><span>${s}</span></div>`;
+const S=[
+["כשיוסי נרשם, המחשב שלו יוצר שני מפתחות. הציבורי נשלח לשרת, והפרטי נשאר אצלו.",'',t('key','pub','המפתח הציבורי של יוסי',1),t('key','pub','המפתח הציבורי')+t('key','prv','המפתח הפרטי',1)],
+["דנה מקבלת מהשרת את המפתח הציבורי של יוסי, ויוצרת מפתח AES אקראי.",t('key','pub','הציבורי של יוסי',1)+t('key','aes','מפתח AES',1),t('key','pub','המפתח הציבורי של יוסי'),t('key','prv','המפתח הפרטי')],
+["דנה מצפינה את מפתח ה-AES עם המפתח הציבורי ושולחת. מי שמאזין רואה רק קופסה נעולה.",t('key','pub','הציבורי של יוסי')+t('key','aes','מפתח AES'),t('lock','aes','מפתח AES, נעול ב-RSA',1),t('key','prv','המפתח הפרטי')],
+["יוסי פותח את הקופסה עם המפתח הפרטי. עכשיו לשניהם יש אותו מפתח AES.",t('key','aes','מפתח AES'),t('lock','aes','מפתח AES, נעול ב-RSA'),t('key','prv','המפתח הפרטי')+t('key','aes','מפתח AES',1)],
+["מכאן כל ההודעות מוצפנות ב-AES. ברשת עובר רק מידע שאי אפשר לקרוא.",t('key','aes','מפתח AES')+t('msg','msg','"ניפגש בחמש"',1),t('lock','msg','<span class="ltr">8f 3a c1 07 …</span>',1),t('key','aes','מפתח AES')+t('msg','msg','"ניפגש בחמש"',1)]];
+let s=2;const hero=()=>{const x=S[s];$('stage').innerHTML=`<div class="who"><h3>דנה</h3><small>השולחת</small>${x[1]}</div><div class="who mid"><h3>הרשת</h3><small>מה שרואה מי שמאזין</small>${x[2]}</div><div class="who"><h3>יוסי</h3><small>המקבל</small>${x[3]}</div>`;$('say').textContent=`שלב ${s+1} מתוך 5: ${x[0]}`;$('next').textContent=s==4?'חזרה להתחלה':'השלב הבא'};
+$('next').onclick=()=>{s=(s+1)%5;hero()};$('prev').onclick=()=>{s=(s+4)%5;hero()};hero();
+
+const mul=(a,b)=>{let r=0;while(b){if(b&1)r^=a;a=(a<<1)^(a&128?283:0);b>>=1}return r};
+const sb=x=>{let i=0;if(x)for(let y=1;y<256;y++)if(mul(x,y)==1){i=y;break}let r=99;for(let k=0;k<5;k++)r^=((i<<k)|(i>>(8-k)))&255;return r};
+const K=[...Array(32)].map((_,i)=>(i*73+41)&255),M=[...'Hello Yossi 2026'].map(c=>c.charCodeAt(0));
+const x0=M.map((v,i)=>v^K[i]),x1=x0.map(sb),x2=x1.map((_,i)=>x1[(i+4*(i%4))%16]),x3=x2.map((_,i)=>{const c=i-i%4,r=i%4,g=k=>x2[c+(r+k)%4];return mul(g(0),2)^mul(g(1),3)^g(2)^g(3)}),x4=x3.map((v,i)=>v^K[16+i]);
+const A=[[M,'הבלוק המקורי, לפני ההצפנה.'],[x0,'ערבוב עם המפתח: XOR בין כל בית לבית מהמפתח. זה קורה פעם אחת, לפני הסיבוב הראשון.'],[x1,'החלפה (SubBytes): כל בית מוחלף בבית אחר לפי טבלה קבועה.'],[x2,'הזזת שורות (ShiftRows): השורה השנייה זזה מקום אחד, השלישית שניים והרביעית שלושה.'],[x3,'ערבוב עמודות (MixColumns): כל עמודה מחושבת מחדש, וכל בית בה משפיע על כל העמודה.'],[x4,'שוב XOR עם החלק הבא של המפתח. הסיבוב הסתיים. ב-AES-256 יש עוד 13 כאלה, ובאחרון אין ערבוב עמודות.']];
+let q=0;const aes=()=>{const[v,m]=A[q],o=q?A[q-1][0]:v;let h='';for(let r=0;r<4;r++)for(let c=0;c<4;c++){const i=c*4+r;h+=`<span class="${v[i]!=o[i]?'ch':''}">${v[i].toString(16).padStart(2,'0')}</span>`}$('ag').innerHTML=h;$('at').textContent=m;$('an').disabled=q==5};
+$('an').onclick=()=>{if(q<5)q++;aes()};$('ar').onclick=()=>{q=0;aes()};aes();
+
+const H=['0000000000000000','0011110000111100','0111111001111110','1111111111111111','1111111111111111','1111111111111111','1111111111111111','0111111111111110','0111111111111110','0011111111111100','0001111111111000','0000111111110000','0000011111100000','0000001111000000','0000000110000000','0000000000000000'];
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,rc=()=>`rgb(${[0,0,0].map(()=>rnd()*255|0)})`;
+[['#e3f3fc','#ff7a1a'],['#5b3fa8','#2fa38b'],0].forEach((p,i)=>{const g=$('c'+i).getContext('2d');H.forEach((r,y)=>[...r].forEach((b,x)=>{g.fillStyle=p?p[+b]:rc();g.fillRect(x,y,1,1)}))});
+
+let gk,iv,ct,bad=0;const hx=()=>{$('gx').textContent=[...ct].map(b=>b.toString(16).padStart(2,'0')).join(' ')};
+const enc=async()=>{try{gk??=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);iv=crypto.getRandomValues(new Uint8Array(12));ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},gk,new TextEncoder().encode('ניפגש בחמש')));bad=0;hx();$('gt').textContent='ההודעה "ניפגש בחמש" הוצפנה. 16 הבתים האחרונים הם תג האימות.'}catch{$('gt').textContent='הדפדפן הזה לא מאפשר את ההדגמה. הרעיון: שינוי של ביט אחד גורם לפענוח להיכשל.';for(const i of['gf','gd','ge'])$(i).disabled=true}};
+$('ge').onclick=enc;$('gf').onclick=()=>{if(!ct)return;ct[2]^=1;bad^=1;hx();$('gt').textContent=bad?'ביט אחד בבית השלישי השתנה. נסה לפענח.':'הביט חזר לערך המקורי.'};
+$('gd').onclick=async()=>{try{const r=await crypto.subtle.decrypt({name:'AES-GCM',iv},gk,ct);$('gt').textContent='הפענוח הצליח: "'+new TextDecoder().decode(r)+'"'}catch{$('gt').textContent='הפענוח נכשל. התג לא מתאים, ולכן יודעים שההודעה שונתה.'}};enc();
+
+const pw=(b,e,m)=>{let r=1;b%=m;while(e){if(e&1)r=r*b%m;b=b*b%m;e>>=1}return r};
+const L=['a','b','k','z'];let l='a';$('rl').innerHTML=L.map(c=>`<button id="l-${c}" class="ltr">${c}</button>`).join('');
+const rsa=()=>{const m=l.charCodeAt(0),c=pw(m,113,391);for(const x of L)$('l-'+x).setAttribute('aria-pressed',x==l);$('r1').innerHTML=`האות <span class="ltr">${l}</span> היא המספר ${m} בקוד ASCII. דנה מצפינה עם המפתח הציבורי:`;$('rc').innerHTML=`${m}<sup>113</sup> mod 391 = <b class="k">${c}</b>`;$('rd').innerHTML=`${c}<sup>81</sup> mod 391 = <b class="k">${pw(c,81,391)}</b>`};
+for(const x of L)$('l-'+x).onclick=()=>{l=x;rsa()};rsa();
+
+let a=7,b=8;const dh=()=>{const X=pw(21,a,19),Y=pw(21,b,19),k=pw(Y,a,19);$('av').textContent=a;$('bv').textContent=b;$('d1').innerHTML=`A = 21<sup>${a}</sup> mod 19 = ${X}<br>B = 21<sup>${b}</sup> mod 19 = ${Y}`;$('d2').innerHTML=`${Y}<sup>${a}</sup> mod 19 = <b class="k">${k}</b><br>${X}<sup>${b}</sup> mod 19 = <b class="k">${pw(X,b,19)}</b>`;$('d3').textContent=`השורה הראשונה מחושבת אצל דנה והשנייה אצל יוסי. לשניהם יצא ${k}, והוא לא עבר ברשת.`};
+for(const[i,f]of[['a-',()=>a=Math.max(2,a-1)],['a+',()=>a=Math.min(17,a+1)],['b-',()=>b=Math.max(2,b-1)],['b+',()=>b=Math.min(17,b+1)]])$(i).onclick=()=>{f();dh()};dh();
+
+const N=['חלופה','איך המפתח מגיע','מהירות','לא מחובר','בקבוצה'];
+$('tb').innerHTML=[['AES בלבד','אין דרך בטוחה','מהירה','רק אם המפתח כבר אצלו','רק אם המפתח כבר אצל כולם'],['RSA בלבד','לא צריך להעביר סוד','איטית','עובד','מצפינים כל הודעה לכל חבר'],['AES עם RSA (נבחרה)','נשלח מוצפן','מהירה','עובד','מצפינים את המפתח פעם אחת לכל חבר'],['AES עם דיפי-הלמן','מחושב אצל שני הצדדים','מהירה','לא בגרסה הרגילה','תהליך נפרד מול כל חבר']].map((r,i)=>`<tr${i==2?' class="pick"':''}>${r.map((c,j)=>`<td data-l="${N[j]}">${j?c:'<b>'+c+'</b>'}</td>`).join('')}</tr>`).join('');
+}</script></body></html>

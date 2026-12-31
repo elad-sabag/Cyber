@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# PyCharm
+.idea/
+
+# Output of the exercises
+ball_log.txt
+
+# Word temporary files
+~$*
+
+# Secrets
+.env
+*.pem
+*.key

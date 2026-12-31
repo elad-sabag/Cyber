@@ -1,0 +1,61 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="ארכיטקטורת המערכת" id="arch">
+    <mxGraphModel dx="2979" dy="1053" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1320" pageHeight="1040" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=28;fontColor=#1F2937;fontStyle=1;" value="ארכיטקטורת המערכת" vertex="1">
+          <mxGeometry height="40" width="500" x="245" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="cloud" parent="1" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#94A3B8;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="820" width="990" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="srv" style="html=1;startArrow=none;endArrow=none;strokeWidth=2;strokeColor=#6B7280;rounded=0;exitX=0.42;exitY=0.14;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.98;entryDx=0;entryDy=0;entryPerimeter=0;" target="db" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="c1" style="html=1;startArrow=none;endArrow=none;strokeWidth=2;strokeColor=#2563EB;rounded=0;exitX=0.95;exitY=0.6;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.02;entryY=0.3;entryDx=0;entryDy=0;entryPerimeter=0;" target="srv" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="c4" style="html=1;startArrow=none;endArrow=none;strokeWidth=2;strokeColor=#2563EB;rounded=0;exitX=0.95;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.02;entryY=0.6;entryDx=0;entryDy=0;entryPerimeter=0;" target="srv" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="c2" style="html=1;startArrow=none;endArrow=none;strokeWidth=2;strokeColor=#2563EB;rounded=0;exitX=0.95;exitY=0.4;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.02;entryY=0.75;entryDx=0;entryDy=0;entryPerimeter=0;" target="srv" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="c3" style="html=1;startArrow=none;endArrow=none;strokeWidth=2;strokeColor=#2563EB;rounded=0;exitX=0.95;exitY=0.6;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.02;entryY=0.45;entryDx=0;entryDy=0;entryPerimeter=0;" target="srv" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p12" edge="1" parent="1" source="c1" style="html=1;startArrow=none;endArrow=none;strokeWidth=2;strokeColor=#BE185D;rounded=0;exitX=0.6;exitY=0.98;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.6;entryY=0.02;entryDx=0;entryDy=0;entryPerimeter=0;" target="c2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g34" edge="1" parent="1" source="c4" style="html=1;startArrow=none;endArrow=none;strokeWidth=2;strokeColor=#15803D;rounded=0;exitX=0.5;exitY=0.1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.95;entryDx=0;entryDy=0;entryPerimeter=0;" target="c3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g23" edge="1" parent="1" source="c2" style="html=1;startArrow=none;endArrow=none;strokeWidth=2;strokeColor=#15803D;rounded=0;exitX=0.43;exitY=0.3;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.72;entryY=0.84;entryDx=0;entryDy=0;entryPerimeter=0;" target="c3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="net" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=20;fontColor=#1F2937;fontStyle=1;" value="הרשת" vertex="1">
+          <mxGeometry height="30" width="100" x="420" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="1" style="image;aspect=fixed;html=1;shadow=0;dashed=0;image=img/lib/active_directory/database.svg;labelPosition=right;align=left;verticalLabelPosition=middle;verticalAlign=middle;spacingLeft=8;fontSize=16;fontStyle=1;fontColor=#1F2937;labelBackgroundColor=none;" value="מסד נתונים" vertex="1">
+          <mxGeometry height="70" width="104.9" x="607.55" y="208.0" as="geometry" />
+        </mxCell>
+        <mxCell id="srv" parent="1" style="image;aspect=fixed;html=1;shadow=0;dashed=0;image=img/lib/active_directory/sql_server.svg;verticalLabelPosition=bottom;verticalAlign=top;spacingTop=2;fontSize=16;fontStyle=1;fontColor=#1F2937;labelBackgroundColor=none;" value="שרת מרכזי" vertex="1">
+          <mxGeometry height="140" width="107.8" x="731.1" y="365.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" parent="1" style="image;aspect=fixed;html=1;shadow=0;dashed=0;image=img/lib/active_directory/laptop_client.svg;verticalLabelPosition=top;verticalAlign=bottom;spacingBottom=4;fontSize=16;fontStyle=1;fontColor=#1F2937;labelBackgroundColor=none;" value="לקוח 1" vertex="1">
+          <mxGeometry height="96" width="86.4" x="356.8" y="242.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="1" style="image;aspect=fixed;html=1;shadow=0;dashed=0;image=img/lib/active_directory/laptop_client.svg;verticalLabelPosition=bottom;verticalAlign=top;spacingTop=2;fontSize=16;fontStyle=1;fontColor=#1F2937;labelBackgroundColor=none;" value="לקוח 4" vertex="1">
+          <mxGeometry height="96" width="86.4" x="231.8" y="466.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="1" style="image;aspect=fixed;html=1;shadow=0;dashed=0;image=img/lib/active_directory/laptop_client.svg;verticalLabelPosition=bottom;verticalAlign=top;spacingTop=2;fontSize=16;fontStyle=1;fontColor=#1F2937;labelBackgroundColor=none;" value="לקוח 2" vertex="1">
+          <mxGeometry height="96" width="86.4" x="356.8" y="562.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="1" style="image;aspect=fixed;html=1;shadow=0;dashed=0;image=img/lib/active_directory/laptop_client.svg;verticalLabelPosition=top;verticalAlign=bottom;spacingBottom=4;fontSize=16;fontStyle=1;fontColor=#1F2937;labelBackgroundColor=none;" value="לקוח 3&lt;br&gt;(מפעיל את שרת הקבוצה)" vertex="1">
+          <mxGeometry height="96" width="86.4" x="201.8" y="316.0" as="geometry" />
+        </mxCell>
+        </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
